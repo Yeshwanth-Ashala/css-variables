@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS vasr</title>
+</head>
+<style>
+ :root{
+    --base:rgb(33, 198, 33);
+    --spacing:20px;
+    --blur:20px;
+
+ }
+ img{
+    height: 300px;
+    width: 300px;
+    padding: var(--spacing);
+    background-color: var(--base);
+    filter: blur(var(--blur));
+ }
+ .hl{
+    color: var(--base);
+ }
+</style>
+<body>
+    <h1>Fun with <span class="hl">js</span></h1>
+    <div class="control">
+        <label for="space">Spacing</label>
+        <input type="range" name="spacing" min="0px" max="200px" data-sizing="px" data-shaping="vh">
+        <label for="Blue">Blur</label>
+        <input type="range" name="blur" id="" min="0px" max="25px" data-sizing="px">
+        <label for="Color">Color</label>
+        <input type="color" name="base" id="">
+    </div>
+    <img src="./IMG_20170929_160642.jpg" alt="">
+    <script>
+        var inputs=document.querySelectorAll("input");
+        function handlefun(){
+            var oper=this.dataset.sizing ||"";
+            document.documentElement.style.setProperty(`--${this.name}`,this.value+oper);
+        }
+        inputs.forEach(input => input.addEventListener("change",handlefun));
+        inputs.forEach(input=>input.addEventListener("mousemove",handlefun));
+    </script>
+</body>
+</html>
